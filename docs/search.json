@@ -1,5 +1,78 @@
 [
   {
+    "objectID": "git_github_overview.html",
+    "href": "git_github_overview.html",
+    "title": "Getting Started",
+    "section": "",
+    "text": "TipStandardization of Code Repositories\n\n\n\n\nNaming conventions for github repositories\nInitializing the code repository using git and github\nUsing data analysis quarto templates",
+    "crumbs": [
+      "Home",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "git_github_overview.html#github-repository-naming-conventions",
+    "href": "git_github_overview.html#github-repository-naming-conventions",
+    "title": "Getting Started",
+    "section": "1 Github Repository Naming Conventions",
+    "text": "1 Github Repository Naming Conventions\nRepositories have the following nomenclature for easy searching:\n\nExploratory Data Analysis and Research Projects with collaborators:\n\n[YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]\n\nExample: ‘2025-06-02_RNAseq_Bulk_T-ALL’\nExample: with two data types: ‘2025-06-02_RNAseq_WGS_Bulk_T-ALL’\n\n\nGenomic Data pipelines and workflows:\n\n[DATA-TYPE]_[DATA-PROCESSING]_[WORKFLOW-TYPE]\n\nExample: ‘RNAseq_Fusion_Calling_Nextflow’\n\n\nR packages:\n\n[SHORT-NAME]_R_Package\n\nExample: ‘DeGSEA_R_Package’\n\n\nPython packages:\n\n[SHORT-NAME]_Py_Package\n\nExample: ‘DataValidator_Py_Package’\n\n\n\n\n1.1 Example\n\nFirst create a folder (directory) name following the standardized naming conventions listed above.\n\nDATA_TYPE=\"RNAseq\" \nDESCRIPTION=\"Example_Repo\" \nOUTDIR=\"$(date +%Y-%m-%d)_${DATA_TYPE}_${DESCRIPTION}\"\n\necho $OUTDIR\nThis will create a variable that is has the value set as the string 2025-06-17_RNAseq_Example_Repo.",
+    "crumbs": [
+      "Home",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "git_github_overview.html#create-the-data-analysis-notebook-template",
+    "href": "git_github_overview.html#create-the-data-analysis-notebook-template",
+    "title": "Getting Started",
+    "section": "2 Create the Data Analysis Notebook Template",
+    "text": "2 Create the Data Analysis Notebook Template\n\nRPython\n\n\n\nCreate a private remote repository in the Meshinchi-Lab lab github organization.\n\nThen repository name format is the organization name Meshinchi-Lab/ followed by the name of the analysis directory you just created.\nREPO=\"Meshinchi-Lab/${OUTDIR}\"\n\necho $REPO\nThis will create a variable that is set as the string Meshinchi-Lab/2025-06-17_RNAseq_Example_Repo.\ngh repo create $REPO \\\n--description \"An example R analysis template repo\" \\\n--template \"Meshinchi-Lab/r_analysis_template\" \\\n--clone \\\n--private\nIf gh repo create command is successful, you will see:\n\n✓ Created repository Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo on GitHub https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo ✓ Added remote https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo.git\n\n\nChange directories (cd) into the new github repository you’ve just cloned (by using the --clone argument in step 1).\n\nMake sure to use git pull in order to have your local repository in sync with your new local repository.\ncd $OUTDIR && git pull origin main\n\nUse the quarto CLI to download the quarto markdown template and follow the prompts:\n\n\n? Do you trust the authors of this template (Y/n) › Yes\n? Create a subdirectory for template? (Y/n) › No\n\nquarto use template Meshinchi-Lab/r_analysis_template\nYou will see the following output:\n\nDownloading [###################################] 0.0\n\n\n[✓] Downloading\n\n\n[✓] Unzipping\n\n\nPreparing template files…\n\n\n[✓] Copying files…\n\n\nFiles created:\n\n\n\n2025-06-16_RNAseq_Example_Repo.qmd\n\n\nThe 2025-06-16_RNAseq_Example_Repo.qmd will be the template for the EDA report. You can rename it if you want. You can now open the .qmd file in your text editor and start editing it.\nIn this case, the qmd file is named the same as the directory you created, eg 2025-06-16_RNAseq_Example_Repo.qmd. If you’ve renamed the qmd, be sure to use the right value for the “$FILE” variable.\nFILE=\"${OUTDIR}.qmd\"\n\necho $FILE\n\n\n\nCreate a private remote repository in the Meshinchi-Lab lab github organization.\n\nThen repository name format is the organization name Meshinchi-Lab/ followed by the name of the analysis directory you just created.\nREPO=\"Meshinchi-Lab/${OUTDIR}\"\n\necho $REPO\nThis will create a variable that is set as the string Meshinchi-Lab/2025-06-17_RNAseq_Example_Repo.\ngh repo create $REPO \\\n--description \"An example py analysis template repo\" \\\n--template \"Meshinchi-Lab/py_analysis_template\" \\\n--clone \\\n--private\nIf gh repo create command is successful, you will see:\n\n✓ Created repository Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo on GitHub https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo ✓ Added remote https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo.git\n\n\nChange directories (cd) into the new github repository you’ve just cloned (by using the --clone argument in step 1).\n\nMake sure to use git pull in order to have your local repository in sync with your new local repository.\ncd $OUTDIR && git pull origin main\nUse the quarto CLI to download the quarto markdown template and follow the prompts:\n\n? Do you trust the authors of this template (Y/n) › Yes\n? Create a subdirectory for template? (Y/n) › No\n\nquarto use template Meshinchi-Lab/py_analysis_template\nYou will see the following output:\n\nDownloading [###################################] 0.0\n\n\n[✓] Downloading\n\n\n[✓] Unzipping\n\n\nPreparing template files…\n\n\n[✓] Copying files…\n\n\nFiles created:\n\n\n\n2025-06-16_RNAseq_Example_Repo.qmd\n\n\nThe 2025-06-16_RNAseq_Example_Repo.qmd will be the template for the EDA report. You can rename it if you want. You can now open the .qmd file in your text editor and start editing it.\nIn this case, the qmd file is named the same as the directory you created, eg 2025-06-16_RNAseq_Example_Repo.qmd. If you’ve renamed the qmd, be sure to use the right value for the “$FILE” variable.\nFILE=\"${OUTDIR}.qmd\"\necho $FILE\nThen convert the qmd template to ipython notebook (.ipynb) that can be used for EDA analyses.\nquarto convert $FILE",
+    "crumbs": [
+      "Home",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "git_github_overview.html#install-dependencies-and-render",
+    "href": "git_github_overview.html#install-dependencies-and-render",
+    "title": "Getting Started",
+    "section": "3 Install Dependencies and Render",
+    "text": "3 Install Dependencies and Render\n\nRPython\n\n\nCreate a virtual environment using renv and then install the project dependencies.\nRscript -e \"renv::activate()\"\nRscript -e \"renv::restore()\"\nWhen you are ready to render the HTML report, run:\nquarto render $FILE\n\n\nCreate a virtual environment using venv and then install the initial project dependencies.\npython3 -m venv venv \nsource venv/bin/activate \npython3 -m pip install -r requirements.txt\nWhen you are ready to render the HTML report, run:\nIPYNB=\"${OUTDIR}.ipynb\"\necho $IPYNB\nquarto render $IPYNB",
+    "crumbs": [
+      "Home",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "git_github_overview.html#commit-changes",
+    "href": "git_github_overview.html#commit-changes",
+    "title": "Getting Started",
+    "section": "4 Commit Changes",
+    "text": "4 Commit Changes\n\nFirst, add the quarto analysis template qmd file.\n\nIn this case, the qmd file is named the same as the directory you created, eg “2025-06-16_RNAseq_Example_Repo.qmd”. If you’ve renamed the qmd before committing the file, be sure to use the right name for the “$FILE” variable.\nFILE=\"${OUTDIR}.qmd\"\ngit status\ngit add $FILE\ngit status\n\nCommit the new template qmd file.\n\nAnd use git log to see what changes were made, for example if you come back late to continue.\ngit commit -m \"Added analysis template\"\ngit log --oneline\nWhen you make changes to the analysis qmd and create any new files, you will repeat steps 1 and 2 here. This is summarized in the section below.",
+    "crumbs": [
+      "Home",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "git_github_overview.html#summary",
+    "href": "git_github_overview.html#summary",
+    "title": "Getting Started",
+    "section": "5 Summary",
+    "text": "5 Summary\nIn summary, after creating the github repository with the analysis quarto template, you will be repeating the commands below as you make edits.\n\nEnsure the virtual environment is up-to-date and activated.\n\nFor R\nRscript -e \"renv::activate()\"\nRscript -e \"renv::status()\"\nFor Python\nsource venv/bin/activate \nwhich python\n\nUse these 5 git commands as you make changes to files, and install software dependencies\n\ngit pull\ngit status\ngit add [MY FILE THAT CHANGED] [A NEW FILE]\ngit commit -m \"describe what changed\"\ngit status\ngit log --oneline",
+    "crumbs": [
+      "Home",
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Meshinchi and Locatelli Github Contributing Guidelines",
+    "section": "",
+    "text": "NoteThis website is for documenting how to contribute to the Meshinchi and Locatelli Lab github organization(s).\n\n\n\n\n\n\n\nWelcome!\n\nThe goal of the lab documentation is to provide standardized procedures for creating, maintaining, and contributing to the Meshinchi and Locatelli Lab’s software and data analysis pipelines on github.\nAnalysis code and pipelines can be found in the lab github repository.\n\n\nObjectives\nLab members will be able to understand key concepts and have standardized workflows for using:\n\ncreating standardized github repositories\nusing git command line utility for version control\nusing github remote repository to host code and pipelines\ncreating standardized R Rmarkdown and quarto documents\ncreating standardized Python jupyter notebooks for analysis\nbest practices in security\nbest practices in code reviews\n\n\n\nPre-requisites\n\nfamiliarity with bash\nfamiliarity using the command line\nBasic knowledge of R and Python\n\n\n\n\nResources\n\n\n\n\n\n\nTipBash and using the command line interface\n\n\n\nIf you still need to gain basic working knowledge of using bash and the command line (terminal), then see the following tutorials in the resources section before following these steps."
+  },
+  {
     "objectID": "details/hyperqueue_scheduler.html",
     "href": "details/hyperqueue_scheduler.html",
     "title": "Hyperqueue Job Scheduler on Lab Compute Infrastructure",
@@ -42,149 +115,39 @@
     "text": "2.5 Workers\nWe will decide best use of --work-dir and --group options, for now we can start workers with limited options except time-out.\n\n2.5.1 Workers on HP Ubuntu Servers\n\nCreate a hq server directory\n\nmkdir -p $HOME/.hq-server\n\nmust symlink the access.json to the worker machines\n\nln -s /mnt/bioinformatics_datasets/${USER}/hyperqueue/hq-current/access.json $HOME/.hq-server\n\nUse ssh-deploy to start the worker on the remote machine.\n\nIf you you need to find more information about errors add the following parameter --debug to hq worker command\n# start a new tmux session \ntmux new-session -s hq_worker\n\nhq worker deploy-ssh $HQ_HOSTFILE --show-output &\n\n# disconnect from tmux session \n\ncheck workers are running\n\nhq worker list\nhq worker list --all\n\n\n\n\n\n\n\n\n\n\n\nID\nState\nHostname\nResources\nManager\nManager Job ID\n\n\n1 2\nRUNNING RUNNING\nbioinfosrv01 bioinfosrv02\ncpus 48; mem 251.34 GiB cpus 48; mem 251.34 GiB\nNone None\nN/A N/A"
   },
   {
-    "objectID": "details/igv_browser.html",
-    "href": "details/igv_browser.html",
-    "title": "IGV Genome Browser App",
+    "objectID": "details/software_install_wsl.html",
+    "href": "details/software_install_wsl.html",
+    "title": "Installation of Software on Windows WSL",
     "section": "",
-    "text": "Use VSCode to remote connect to the PromethION instrument by remote-ssh in vscode. Then launch a locally hosted IGV webserver.\nPlease ask Marika Guercio or Francesca Benini for the remote connection details.\n\n\n\n\n\n\nImportant\n\n\n\n\nSet-up your environment by running these commands:\n\nexport PROJ_DIR=$HOME/Documents/quintarelli_c && source $PROJ_DIR/.bash_profile"
+    "text": "More details on setting up WSL on a Windows PC. Code can be copied and pasted, but be sure to check if there are updated URLs to package releases."
   },
   {
-    "objectID": "details/igv_browser.html#igv",
-    "href": "details/igv_browser.html#igv",
-    "title": "IGV Genome Browser App",
-    "section": "",
-    "text": "Use VSCode to remote connect to the PromethION instrument by remote-ssh in vscode. Then launch a locally hosted IGV webserver.\nPlease ask Marika Guercio or Francesca Benini for the remote connection details.\n\n\n\n\n\n\nImportant\n\n\n\n\nSet-up your environment by running these commands:\n\nexport PROJ_DIR=$HOME/Documents/quintarelli_c && source $PROJ_DIR/.bash_profile"
+    "objectID": "details/software_install_wsl.html#python",
+    "href": "details/software_install_wsl.html#python",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.1 Python",
+    "text": "4.1 Python\nThis may not be necessary since RStudio server should install python3 as a dependency.\nIf python3 is not installed, which python3 command will not print anything to the terminal. In that case, use apt-get to install python3.\n\nwhich python3  \n\nsudo apt-get install python3 \n\nwhich python3 \nInfo: https://www.rosehosting.com/blog/how-to-install-and-switch-python-versions-on-ubuntu-20-04/"
   },
   {
-    "objectID": "details/igv_browser.html#to-launch-the-application",
-    "href": "details/igv_browser.html#to-launch-the-application",
-    "title": "IGV Genome Browser App",
-    "section": "2 To launch the application",
-    "text": "2 To launch the application\n\nOn the commandline enter the following:\n\nIGV_WEBAPP=$PROJ_DIR/opt/igv-webapp.3.0.7\nnpx http-server -t30 -c-1 -a localhost $IGV_WEBAPP\n\nSelect the PORTS tab from the IGV terminal pane.\nRight click (cmd+click on MacOS) on the blue hyperlink localhost:XXXX\nSelect Open in Browser from the pull-down menu\nVCF files and processed WGS data is included in a track called WGS Nanopore T-ALL in the pull down-menu"
+    "objectID": "details/software_install_wsl.html#github-cli",
+    "href": "details/software_install_wsl.html#github-cli",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.2 Github CLI",
+    "text": "4.2 Github CLI\n\nsudo apt update \n\nsudo apt install gh \n\nwhich gh"
   },
   {
-    "objectID": "details/igv_browser.html#igv-documentation-and-resources",
-    "href": "details/igv_browser.html#igv-documentation-and-resources",
-    "title": "IGV Genome Browser App",
-    "section": "3 IGV Documentation and Resources",
-    "text": "3 IGV Documentation and Resources\n\nShort video tutorials\nIGV Application User Guide\n\n\nThe web application uses the same user guide as the desktop application\n\n\nIGV Web application documentation\n\n\nMainly for deployment docs"
+    "objectID": "details/software_install_wsl.html#quarto",
+    "href": "details/software_install_wsl.html#quarto",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.3 Quarto",
+    "text": "4.3 Quarto\n\nmkdir -p $HOME/opt/bin \n\ncd $HOME/opt \n\nwget https://github.com/quarto-dev/quarto-cli/releases/download/v1.7.32/quarto-1.7.32-linux-amd64.deb \n\nsudo dpkg -i quarto-1.7.32-linux-amd64.deb \n\nwhich quarto"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "Welcome to the Meshinchi Lab at Fred Hutch\nOur research laboratory is studying genomic expression of acute myeloid leukemia-restricted targets on the cell surface that are ideal for immunotherapeutic targeting with chimeric antigen receptor T-cell (CAR T) therapies, as well as identifying and validating target genes for further immunotherapy development.\nCurrently, Soheil Meshinchi, M.D., Ph.D., working in collaboration with Franco Locatelli, M.D., Ph.D. and Concetta Quintarelli, M.D., Ph.D. at the Bambino Gesù Children’s Hospital IRCCS in Rome, Italy, we are investigating the potential of CAR T-cell therapy in pediatric acute myeloid leukemia (AML) and T-Cell Acute Lymphoblastic Leukemia (T-ALL) patients.\n\n \n\n\n\n\n\n\n\nAbout\n\n\n\nThe Meshinchi and Locatelli Lab Group documentation for creating, maintaining, and contributing to the Meshinchi and Locatelli Lab’s software and data analysis pipelines on github.\n\n\n\n\nContact\n\nFred Hutch\nSoheil Meshinchi\nRhonda Ries\n\n\nOPBG\nFranco Locatelli\nConcetta Quintarelli"
-  },
-  {
-    "objectID": "code_review.html",
-    "href": "code_review.html",
-    "title": "Code Review",
-    "section": "",
-    "text": "These meetings are truly team gatherings and are designed to be a learning environment. Since, everyone will have different levels of experience using these tools, a primary tenet of these meetings will be repetition of our processes so that we can work together effectively and adapt as needed.\nWe will model our code review style using this document. The most important sections are highlighted below.\nWe will prioritize:\n\nPositive and actionable feedback\nEmpathize and have an open mind\nLeave comments in your code\nAdd references and examples\n\nWe will also reference this checklist and modify this as needed for bioinformatics coding.",
-    "crumbs": [
-      "Home",
-      "Code Review"
-    ]
-  },
-  {
-    "objectID": "code_review.html#guidelines",
-    "href": "code_review.html#guidelines",
-    "title": "Code Review",
-    "section": "",
-    "text": "These meetings are truly team gatherings and are designed to be a learning environment. Since, everyone will have different levels of experience using these tools, a primary tenet of these meetings will be repetition of our processes so that we can work together effectively and adapt as needed.\nWe will model our code review style using this document. The most important sections are highlighted below.\nWe will prioritize:\n\nPositive and actionable feedback\nEmpathize and have an open mind\nLeave comments in your code\nAdd references and examples\n\nWe will also reference this checklist and modify this as needed for bioinformatics coding.",
-    "crumbs": [
-      "Home",
-      "Code Review"
-    ]
-  },
-  {
-    "objectID": "code_review.html#overview",
-    "href": "code_review.html#overview",
-    "title": "Code Review",
-    "section": "2 Overview",
-    "text": "2 Overview\n\n2.1 Agendas\nMeeting agendas will be hosted on the github repository “contributing guidelines” discussions section.\nIf you have any questions or suggestions, please post them discussions section as well! This will be an evolving process as we develop our own bioinformatics team best practices.\n\n\n2.2 Meeting Descriptions\nThere are two Microsoft Teams recurring meeting series for git and github. In general, meetings will always have a virtual component in order to share our screens and easily view each others code.\n\n“Code Review - paired programming”:\n\n\nFrequency: 1x a week on Wednesdays\nDescription:\n\nfocused on gaining experience and familiarity with using git, gh github CLI commands, and github web features.\nreview our commits and commit history together\npush changes to the lab github organization\n\n\n\n“Code Review - formal review”:\n\n\nFrequency: 1x every 3 weeks\nDescription:\n\na more in-depth discussion of the technical components of our code\nask specific questions and troubleshoot errors\nget feedback on how to improve the efficiency of our code",
-    "crumbs": [
-      "Home",
-      "Code Review"
-    ]
-  },
-  {
-    "objectID": "code_review.html#code-review---paired-programming",
-    "href": "code_review.html#code-review---paired-programming",
-    "title": "Code Review",
-    "section": "3 Code Review - paired programming",
-    "text": "3 Code Review - paired programming\nWeekly code review / code commit gatherings to ensure: - only committing changes that we expect - have not added any files that may not belong on github, such as PDFs or power point presentations - have not added any sensitive data.\n\n3.1 Meeting Format:\n\nOpen questions (10 min)\nWe will work in pairs to commit changes, review our commit history and which files should be hosted on github (35 min)\nPush changes to the lab github repositories (15 min)\n\n\n\n3.2 Git and Github\n\nReview our diffs and commit history\n\n\nVSCode\nRStudio\n\nREPO=\"Meshinchi-Lab/2025.06.23_Example_Repo\"\ncd $REPO\ngit status\ngit diff\n\nOnce we all completed the code review / code commit partner checks, then you can push changes to the repository.\n\ngit push \n\ncheck that the repository looks the way you expect it to look using the following command:\n\ngh repo view --web \"$REPO\"",
-    "crumbs": [
-      "Home",
-      "Code Review"
-    ]
-  },
-  {
-    "objectID": "code_review.html#code-review---formal-review",
-    "href": "code_review.html#code-review---formal-review",
-    "title": "Code Review",
-    "section": "4 Code Review - formal review",
-    "text": "4 Code Review - formal review\nA 1x every 3 weeks recurring code review meeting for the bioinformatics team to discuss questions, troubleshoot code, and make code improvements.\n\n4.1 Meeting Format\n\nOpen questions (10 min)\nPresentation of code by person 1 (15 min)\nPresentation of code by person 2 (15 min)\nPresentation of code by person 3 (15 min)\nRecap on what changes to be made (5 min)\n\nWe will then wait until the following “Paired Programming” meeting to push any changes.",
-    "crumbs": [
-      "Home",
-      "Code Review"
-    ]
-  },
-  {
-    "objectID": "data_management.html",
-    "href": "data_management.html",
-    "title": "Data Management",
-    "section": "",
-    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n\n\n\nThese are for data back-ups and storage.\n\n\n\nThe base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]\n\n\n\n\n\n\nOutput raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#head-node",
-    "href": "data_management.html#head-node",
-    "title": "Data Management",
-    "section": "",
-    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#network-drives",
-    "href": "data_management.html#network-drives",
-    "title": "Data Management",
-    "section": "",
-    "text": "These are for data back-ups and storage.",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#define-data-and-file-locations",
-    "href": "data_management.html#define-data-and-file-locations",
-    "title": "Data Management",
-    "section": "",
-    "text": "The base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#data-life-cycle",
-    "href": "data_management.html#data-life-cycle",
-    "title": "Data Management",
-    "section": "",
-    "text": "Output raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
+    "objectID": "details/software_install_wsl.html#summary",
+    "href": "details/software_install_wsl.html#summary",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.4 Summary",
+    "text": "4.4 Summary\nOnce the IDEs (Rstudio and VSCode) are installed, as well as the git\nand gh CLI utilities, you are ready to start configuring your git installation by following these steps."
   },
   {
     "objectID": "prerequisites.html",
@@ -286,112 +249,59 @@
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Meshinchi and Locatelli Github Contributing Guidelines",
+    "objectID": "data_management.html",
+    "href": "data_management.html",
+    "title": "Data Management",
     "section": "",
-    "text": "This website is for documenting how to contribute to the Meshinchi and Locatelli Lab github organization(s).\n\n\n\n\n\n\n\nWelcome!\n\nThe goal of the lab documentation is to provide standardized procedures for creating, maintaining, and contributing to the Meshinchi and Locatelli Lab’s software and data analysis pipelines on github.\nAnalysis code and pipelines can be found in the lab github repository.\n\n\nObjectives\nLab members will be able to understand key concepts and have standardized workflows for using:\n\ncreating standardized github repositories\nusing git command line utility for version control\nusing github remote repository to host code and pipelines\ncreating standardized R Rmarkdown and quarto documents\ncreating standardized Python jupyter notebooks for analysis\nbest practices in security\nbest practices in code reviews\n\n\n\nPre-requisites\n\nfamiliarity with bash\nfamiliarity using the command line\nBasic knowledge of R and Python\n\n\n\n\nResources\n\n\n\n\n\n\nBash and using the command line interface\n\n\n\nIf you still need to gain basic working knowledge of using bash and the command line (terminal), then see the following tutorials in the resources section before following these steps."
+    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n\n\n\nThese are for data back-ups and storage.\n\n\n\nThe base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]\n\n\n\n\n\n\nOutput raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "git_github_overview.html",
-    "href": "git_github_overview.html",
-    "title": "Getting Started",
+    "objectID": "data_management.html#head-node",
+    "href": "data_management.html#head-node",
+    "title": "Data Management",
     "section": "",
-    "text": "Standardization of Code Repositories\n\n\n\n\nNaming conventions for github repositories\nInitializing the code repository using git and github\nUsing data analysis quarto templates",
+    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina",
     "crumbs": [
       "Home",
-      "Getting Started"
+      "Data Management"
     ]
   },
   {
-    "objectID": "git_github_overview.html#github-repository-naming-conventions",
-    "href": "git_github_overview.html#github-repository-naming-conventions",
-    "title": "Getting Started",
-    "section": "1 Github Repository Naming Conventions",
-    "text": "1 Github Repository Naming Conventions\nRepositories have the following nomenclature for easy searching:\n\nExploratory Data Analysis and Research Projects with collaborators:\n\n[YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]\n\nExample: ‘2025-06-02_RNAseq_Bulk_T-ALL’\nExample: with two data types: ‘2025-06-02_RNAseq_WGS_Bulk_T-ALL’\n\n\nGenomic Data pipelines and workflows:\n\n[DATA-TYPE]_[DATA-PROCESSING]_[WORKFLOW-TYPE]\n\nExample: ‘RNAseq_Fusion_Calling_Nextflow’\n\n\nR packages:\n\n[SHORT-NAME]_R_Package\n\nExample: ‘DeGSEA_R_Package’\n\n\nPython packages:\n\n[SHORT-NAME]_Py_Package\n\nExample: ‘DataValidator_Py_Package’\n\n\n\n\n1.1 Example\n\nFirst create a folder (directory) name following the standardized naming conventions listed above.\n\nDATA_TYPE=\"RNAseq\" \nDESCRIPTION=\"Example_Repo\" \nOUTDIR=\"$(date +%Y-%m-%d)_${DATA_TYPE}_${DESCRIPTION}\"\n\necho $OUTDIR\nThis will create a variable that is has the value set as the string 2025-06-17_RNAseq_Example_Repo.",
-    "crumbs": [
-      "Home",
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "git_github_overview.html#create-the-data-analysis-notebook-template",
-    "href": "git_github_overview.html#create-the-data-analysis-notebook-template",
-    "title": "Getting Started",
-    "section": "2 Create the Data Analysis Notebook Template",
-    "text": "2 Create the Data Analysis Notebook Template\n\nRPython\n\n\n\nCreate a private remote repository in the Meshinchi-Lab lab github organization.\n\nThen repository name format is the organization name Meshinchi-Lab/ followed by the name of the analysis directory you just created.\nREPO=\"Meshinchi-Lab/${OUTDIR}\"\n\necho $REPO\nThis will create a variable that is set as the string Meshinchi-Lab/2025-06-17_RNAseq_Example_Repo.\ngh repo create $REPO \\\n--description \"An example R analysis template repo\" \\\n--template \"Meshinchi-Lab/r_analysis_template\" \\\n--clone \\\n--private\nIf gh repo create command is successful, you will see:\n\n✓ Created repository Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo on GitHub https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo ✓ Added remote https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo.git\n\n\nChange directories (cd) into the new github repository you’ve just cloned (by using the --clone argument in step 1).\n\nMake sure to use git pull in order to have your local repository in sync with your new local repository.\ncd $OUTDIR && git pull origin main\n\nUse the quarto CLI to download the quarto markdown template and follow the prompts:\n\n\n? Do you trust the authors of this template (Y/n) › Yes\n? Create a subdirectory for template? (Y/n) › No\n\nquarto use template Meshinchi-Lab/r_analysis_template\nYou will see the following output:\n\nDownloading [###################################] 0.0\n\n\n[✓] Downloading\n\n\n[✓] Unzipping\n\n\nPreparing template files…\n\n\n[✓] Copying files…\n\n\nFiles created:\n\n\n\n2025-06-16_RNAseq_Example_Repo.qmd\n\n\nThe 2025-06-16_RNAseq_Example_Repo.qmd will be the template for the EDA report. You can rename it if you want. You can now open the .qmd file in your text editor and start editing it.\nIn this case, the qmd file is named the same as the directory you created, eg 2025-06-16_RNAseq_Example_Repo.qmd. If you’ve renamed the qmd, be sure to use the right value for the “$FILE” variable.\nFILE=\"${OUTDIR}.qmd\"\n\necho $FILE\n\n\n\nCreate a private remote repository in the Meshinchi-Lab lab github organization.\n\nThen repository name format is the organization name Meshinchi-Lab/ followed by the name of the analysis directory you just created.\nREPO=\"Meshinchi-Lab/${OUTDIR}\"\n\necho $REPO\nThis will create a variable that is set as the string Meshinchi-Lab/2025-06-17_RNAseq_Example_Repo.\ngh repo create $REPO \\\n--description \"An example py analysis template repo\" \\\n--template \"Meshinchi-Lab/py_analysis_template\" \\\n--clone \\\n--private\nIf gh repo create command is successful, you will see:\n\n✓ Created repository Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo on GitHub https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo ✓ Added remote https://github.com/Meshinchi-Lab/2025-06-16_RNAseq_Example_Repo.git\n\n\nChange directories (cd) into the new github repository you’ve just cloned (by using the --clone argument in step 1).\n\nMake sure to use git pull in order to have your local repository in sync with your new local repository.\ncd $OUTDIR && git pull origin main\nUse the quarto CLI to download the quarto markdown template and follow the prompts:\n\n? Do you trust the authors of this template (Y/n) › Yes\n? Create a subdirectory for template? (Y/n) › No\n\nquarto use template Meshinchi-Lab/py_analysis_template\nYou will see the following output:\n\nDownloading [###################################] 0.0\n\n\n[✓] Downloading\n\n\n[✓] Unzipping\n\n\nPreparing template files…\n\n\n[✓] Copying files…\n\n\nFiles created:\n\n\n\n2025-06-16_RNAseq_Example_Repo.qmd\n\n\nThe 2025-06-16_RNAseq_Example_Repo.qmd will be the template for the EDA report. You can rename it if you want. You can now open the .qmd file in your text editor and start editing it.\nIn this case, the qmd file is named the same as the directory you created, eg 2025-06-16_RNAseq_Example_Repo.qmd. If you’ve renamed the qmd, be sure to use the right value for the “$FILE” variable.\nFILE=\"${OUTDIR}.qmd\"\necho $FILE\nThen convert the qmd template to ipython notebook (.ipynb) that can be used for EDA analyses.\nquarto convert $FILE",
-    "crumbs": [
-      "Home",
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "git_github_overview.html#install-dependencies-and-render",
-    "href": "git_github_overview.html#install-dependencies-and-render",
-    "title": "Getting Started",
-    "section": "3 Install Dependencies and Render",
-    "text": "3 Install Dependencies and Render\n\nRPython\n\n\nCreate a virtual environment using renv and then install the project dependencies.\nRscript -e \"renv::activate()\"\nRscript -e \"renv::restore()\"\nWhen you are ready to render the HTML report, run:\nquarto render $FILE\n\n\nCreate a virtual environment using venv and then install the initial project dependencies.\npython3 -m venv venv \nsource venv/bin/activate \npython3 -m pip install -r requirements.txt\nWhen you are ready to render the HTML report, run:\nIPYNB=\"${OUTDIR}.ipynb\"\necho $IPYNB\nquarto render $IPYNB",
-    "crumbs": [
-      "Home",
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "git_github_overview.html#commit-changes",
-    "href": "git_github_overview.html#commit-changes",
-    "title": "Getting Started",
-    "section": "4 Commit Changes",
-    "text": "4 Commit Changes\n\nFirst, add the quarto analysis template qmd file.\n\nIn this case, the qmd file is named the same as the directory you created, eg “2025-06-16_RNAseq_Example_Repo.qmd”. If you’ve renamed the qmd before committing the file, be sure to use the right name for the “$FILE” variable.\nFILE=\"${OUTDIR}.qmd\"\ngit status\ngit add $FILE\ngit status\n\nCommit the new template qmd file.\n\nAnd use git log to see what changes were made, for example if you come back late to continue.\ngit commit -m \"Added analysis template\"\ngit log --oneline\nWhen you make changes to the analysis qmd and create any new files, you will repeat steps 1 and 2 here. This is summarized in the section below.",
-    "crumbs": [
-      "Home",
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "git_github_overview.html#summary",
-    "href": "git_github_overview.html#summary",
-    "title": "Getting Started",
-    "section": "5 Summary",
-    "text": "5 Summary\nIn summary, after creating the github repository with the analysis quarto template, you will be repeating the commands below as you make edits.\n\nEnsure the virtual environment is up-to-date and activated.\n\nFor R\nRscript -e \"renv::activate()\"\nRscript -e \"renv::status()\"\nFor Python\nsource venv/bin/activate \nwhich python\n\nUse these 5 git commands as you make changes to files, and install software dependencies\n\ngit pull\ngit status\ngit add [MY FILE THAT CHANGED] [A NEW FILE]\ngit commit -m \"describe what changed\"\ngit status\ngit log --oneline",
-    "crumbs": [
-      "Home",
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "details/software_install_wsl.html",
-    "href": "details/software_install_wsl.html",
-    "title": "Installation of Software on Windows WSL",
+    "objectID": "data_management.html#network-drives",
+    "href": "data_management.html#network-drives",
+    "title": "Data Management",
     "section": "",
-    "text": "More details on setting up WSL on a Windows PC. Code can be copied and pasted, but be sure to check if there are updated URLs to package releases."
+    "text": "These are for data back-ups and storage.",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "details/software_install_wsl.html#python",
-    "href": "details/software_install_wsl.html#python",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.1 Python",
-    "text": "4.1 Python\nThis may not be necessary since RStudio server should install python3 as a dependency.\nIf python3 is not installed, which python3 command will not print anything to the terminal. In that case, use apt-get to install python3.\n\nwhich python3  \n\nsudo apt-get install python3 \n\nwhich python3 \nInfo: https://www.rosehosting.com/blog/how-to-install-and-switch-python-versions-on-ubuntu-20-04/"
+    "objectID": "data_management.html#define-data-and-file-locations",
+    "href": "data_management.html#define-data-and-file-locations",
+    "title": "Data Management",
+    "section": "",
+    "text": "The base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "details/software_install_wsl.html#github-cli",
-    "href": "details/software_install_wsl.html#github-cli",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.2 Github CLI",
-    "text": "4.2 Github CLI\n\nsudo apt update \n\nsudo apt install gh \n\nwhich gh"
-  },
-  {
-    "objectID": "details/software_install_wsl.html#quarto",
-    "href": "details/software_install_wsl.html#quarto",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.3 Quarto",
-    "text": "4.3 Quarto\n\nmkdir -p $HOME/opt/bin \n\ncd $HOME/opt \n\nwget https://github.com/quarto-dev/quarto-cli/releases/download/v1.7.32/quarto-1.7.32-linux-amd64.deb \n\nsudo dpkg -i quarto-1.7.32-linux-amd64.deb \n\nwhich quarto"
-  },
-  {
-    "objectID": "details/software_install_wsl.html#summary",
-    "href": "details/software_install_wsl.html#summary",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.4 Summary",
-    "text": "4.4 Summary\nOnce the IDEs (Rstudio and VSCode) are installed, as well as the git\nand gh CLI utilities, you are ready to start configuring your git installation by following these steps."
+    "objectID": "data_management.html#data-life-cycle",
+    "href": "data_management.html#data-life-cycle",
+    "title": "Data Management",
+    "section": "",
+    "text": "Output raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
     "objectID": "details/rms_gene_explorer_shiny.html",
@@ -413,5 +323,95 @@
     "title": "RMS Gene Explorer Shiny App on sp-alphafold-ws",
     "section": "2 systemd Deployment",
     "text": "2 systemd Deployment\nRun the app as a shared, always-on service that starts on boot and restarts automatically, so lab members can open it without launching it themselves. You will need sudo access, and Docker must be running.\ndocker --version\nsystemctl is-active docker.service    # should print \"active\"\n\n2.1 Clone the Repository and Copy the Store\nClone the repository, if you have not already done so in the Quickstart.\ncd $HOME/github_repos\ngh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets\ncd 2026-09-25_RNAseq_RMS_targets\nThe service reads the input data from store/ inside the repository. Copy it from 0003_ngs_processed_data, using the same STORE_DIR as the Quickstart.\nrsync -a \"${STORE_DIR:?}\"/ store/\nTo rebuild the store from the source data instead, see Build the store.\n\n\n2.2 Get the Docker Image\nPull the published image.\ndocker pull ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3\nIf the pull is denied, either log in to the GitHub Container registry or build the image from the repository Dockerfile with the same tag.\ndocker build -t ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3 .\n\n\n2.3 Install the systemd Service\n\n\n\n\n\n\nNote\n\n\n\nThe service runs one shared copy of the app on port 3838 for the whole host. Check that it is not already installed with systemctl status rms-gene-explorer before continuing.\n\n\n\nCopy the environment file and set APP_DIR to your repository path.\n\nAPP_DIR must be a literal absolute path, because systemd does not expand $HOME or ~. Run these commands from inside the repository so that $PWD is filled in by the shell.\nsudo install -m 0644 deploy/rms-gene-explorer.env.example /etc/rms-gene-explorer.env\nsudo sed -i \"s|^APP_DIR=.*|APP_DIR=$PWD|\" /etc/rms-gene-explorer.env\ngrep APP_DIR /etc/rms-gene-explorer.env\n\nInstall and start the service unit.\n\nsudo install -m 0644 deploy/rms-gene-explorer.service /etc/systemd/system/\nsudo systemctl daemon-reload\nsudo systemctl enable --now rms-gene-explorer.service\n\nCheck that the app is running.\n\nsystemctl status rms-gene-explorer.service\ncurl -so /dev/null -w '%{http_code}\\n' http://127.0.0.1:3838/   # expect 200\n\n\n2.4 Open the App\nOn sp-alphafold-ws, open a web browser and enter the URL http://localhost:3838.\nFrom your own computer, open an SSH tunnel to the host first. Use the host alias from your ~/.ssh/config if it differs.\nssh -N -L 3838:127.0.0.1:3838 YOUR_USER@sp-alphafold-ws\nThen open http://localhost:3838 in a web browser. If you are connected with VS Code remote-ssh, you can instead forward port 3838 from the PORTS tab.\n\n\n2.5 Update and Restart\n\n\n\n\n\n\n\nTask\nCommand\n\n\n\n\nRestart after a code change (git pull)\nsudo systemctl restart rms-gene-explorer\n\n\nRestart after the store is updated\nrsync -a --delete \"${STORE_DIR:?}\"/ store/ && sudo systemctl restart rms-gene-explorer\n\n\nRestart after a new image\ndocker pull ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3 && sudo systemctl restart rms-gene-explorer\n\n\nFollow the logs\njournalctl -u rms-gene-explorer -f\n\n\nStop and disable\nsudo systemctl disable --now rms-gene-explorer\n\n\n\n\n2.5.1 References\n\nRMS targets repository and its README\nDeployment README\nCompanion analysis repository"
+  },
+  {
+    "objectID": "details/igv_browser.html",
+    "href": "details/igv_browser.html",
+    "title": "IGV Genome Browser App",
+    "section": "",
+    "text": "Use VSCode to remote connect to the PromethION instrument by remote-ssh in vscode. Then launch a locally hosted IGV webserver.\nPlease ask Marika Guercio or Francesca Benini for the remote connection details.\n\n\n\n\n\n\nImportant\n\n\n\n\nSet-up your environment by running these commands:\n\nexport PROJ_DIR=$HOME/Documents/quintarelli_c && source $PROJ_DIR/.bash_profile"
+  },
+  {
+    "objectID": "details/igv_browser.html#igv",
+    "href": "details/igv_browser.html#igv",
+    "title": "IGV Genome Browser App",
+    "section": "",
+    "text": "Use VSCode to remote connect to the PromethION instrument by remote-ssh in vscode. Then launch a locally hosted IGV webserver.\nPlease ask Marika Guercio or Francesca Benini for the remote connection details.\n\n\n\n\n\n\nImportant\n\n\n\n\nSet-up your environment by running these commands:\n\nexport PROJ_DIR=$HOME/Documents/quintarelli_c && source $PROJ_DIR/.bash_profile"
+  },
+  {
+    "objectID": "details/igv_browser.html#to-launch-the-application",
+    "href": "details/igv_browser.html#to-launch-the-application",
+    "title": "IGV Genome Browser App",
+    "section": "2 To launch the application",
+    "text": "2 To launch the application\n\nOn the commandline enter the following:\n\nIGV_WEBAPP=$PROJ_DIR/opt/igv-webapp.3.0.7\nnpx http-server -t30 -c-1 -a localhost $IGV_WEBAPP\n\nSelect the PORTS tab from the IGV terminal pane.\nRight click (cmd+click on MacOS) on the blue hyperlink localhost:XXXX\nSelect Open in Browser from the pull-down menu\nVCF files and processed WGS data is included in a track called WGS Nanopore T-ALL in the pull down-menu"
+  },
+  {
+    "objectID": "details/igv_browser.html#igv-documentation-and-resources",
+    "href": "details/igv_browser.html#igv-documentation-and-resources",
+    "title": "IGV Genome Browser App",
+    "section": "3 IGV Documentation and Resources",
+    "text": "3 IGV Documentation and Resources\n\nShort video tutorials\nIGV Application User Guide\n\n\nThe web application uses the same user guide as the desktop application\n\n\nIGV Web application documentation\n\n\nMainly for deployment docs"
+  },
+  {
+    "objectID": "code_review.html",
+    "href": "code_review.html",
+    "title": "Code Review",
+    "section": "",
+    "text": "These meetings are truly team gatherings and are designed to be a learning environment. Since, everyone will have different levels of experience using these tools, a primary tenet of these meetings will be repetition of our processes so that we can work together effectively and adapt as needed.\nWe will model our code review style using this document. The most important sections are highlighted below.\nWe will prioritize:\n\nPositive and actionable feedback\nEmpathize and have an open mind\nLeave comments in your code\nAdd references and examples\n\nWe will also reference this checklist and modify this as needed for bioinformatics coding.",
+    "crumbs": [
+      "Home",
+      "Code Review"
+    ]
+  },
+  {
+    "objectID": "code_review.html#guidelines",
+    "href": "code_review.html#guidelines",
+    "title": "Code Review",
+    "section": "",
+    "text": "These meetings are truly team gatherings and are designed to be a learning environment. Since, everyone will have different levels of experience using these tools, a primary tenet of these meetings will be repetition of our processes so that we can work together effectively and adapt as needed.\nWe will model our code review style using this document. The most important sections are highlighted below.\nWe will prioritize:\n\nPositive and actionable feedback\nEmpathize and have an open mind\nLeave comments in your code\nAdd references and examples\n\nWe will also reference this checklist and modify this as needed for bioinformatics coding.",
+    "crumbs": [
+      "Home",
+      "Code Review"
+    ]
+  },
+  {
+    "objectID": "code_review.html#overview",
+    "href": "code_review.html#overview",
+    "title": "Code Review",
+    "section": "2 Overview",
+    "text": "2 Overview\n\n2.1 Agendas\nMeeting agendas will be hosted on the github repository “contributing guidelines” discussions section.\nIf you have any questions or suggestions, please post them discussions section as well! This will be an evolving process as we develop our own bioinformatics team best practices.\n\n\n2.2 Meeting Descriptions\nThere are two Microsoft Teams recurring meeting series for git and github. In general, meetings will always have a virtual component in order to share our screens and easily view each others code.\n\n“Code Review - paired programming”:\n\n\nFrequency: 1x a week on Wednesdays\nDescription:\n\nfocused on gaining experience and familiarity with using git, gh github CLI commands, and github web features.\nreview our commits and commit history together\npush changes to the lab github organization\n\n\n\n“Code Review - formal review”:\n\n\nFrequency: 1x every 3 weeks\nDescription:\n\na more in-depth discussion of the technical components of our code\nask specific questions and troubleshoot errors\nget feedback on how to improve the efficiency of our code",
+    "crumbs": [
+      "Home",
+      "Code Review"
+    ]
+  },
+  {
+    "objectID": "code_review.html#code-review---paired-programming",
+    "href": "code_review.html#code-review---paired-programming",
+    "title": "Code Review",
+    "section": "3 Code Review - paired programming",
+    "text": "3 Code Review - paired programming\nWeekly code review / code commit gatherings to ensure: - only committing changes that we expect - have not added any files that may not belong on github, such as PDFs or power point presentations - have not added any sensitive data.\n\n3.1 Meeting Format:\n\nOpen questions (10 min)\nWe will work in pairs to commit changes, review our commit history and which files should be hosted on github (35 min)\nPush changes to the lab github repositories (15 min)\n\n\n\n3.2 Git and Github\n\nReview our diffs and commit history\n\n\nVSCode\nRStudio\n\nREPO=\"Meshinchi-Lab/2025.06.23_Example_Repo\"\ncd $REPO\ngit status\ngit diff\n\nOnce we all completed the code review / code commit partner checks, then you can push changes to the repository.\n\ngit push \n\ncheck that the repository looks the way you expect it to look using the following command:\n\ngh repo view --web \"$REPO\"",
+    "crumbs": [
+      "Home",
+      "Code Review"
+    ]
+  },
+  {
+    "objectID": "code_review.html#code-review---formal-review",
+    "href": "code_review.html#code-review---formal-review",
+    "title": "Code Review",
+    "section": "4 Code Review - formal review",
+    "text": "4 Code Review - formal review\nA 1x every 3 weeks recurring code review meeting for the bioinformatics team to discuss questions, troubleshoot code, and make code improvements.\n\n4.1 Meeting Format\n\nOpen questions (10 min)\nPresentation of code by person 1 (15 min)\nPresentation of code by person 2 (15 min)\nPresentation of code by person 3 (15 min)\nRecap on what changes to be made (5 min)\n\nWe will then wait until the following “Paired Programming” meeting to push any changes.",
+    "crumbs": [
+      "Home",
+      "Code Review"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Welcome to the Meshinchi Lab at Fred Hutch\nOur research laboratory is studying genomic expression of acute myeloid leukemia-restricted targets on the cell surface that are ideal for immunotherapeutic targeting with chimeric antigen receptor T-cell (CAR T) therapies, as well as identifying and validating target genes for further immunotherapy development.\nCurrently, Soheil Meshinchi, M.D., Ph.D., working in collaboration with Franco Locatelli, M.D., Ph.D. and Concetta Quintarelli, M.D., Ph.D. at the Bambino Gesù Children’s Hospital IRCCS in Rome, Italy, we are investigating the potential of CAR T-cell therapy in pediatric acute myeloid leukemia (AML) and T-Cell Acute Lymphoblastic Leukemia (T-ALL) patients.\n\n \n\n\n\n\n\n\n\nTipAbout\n\n\n\nThe Meshinchi and Locatelli Lab Group documentation for creating, maintaining, and contributing to the Meshinchi and Locatelli Lab’s software and data analysis pipelines on github.\n\n\n\n\nContact\n\nFred Hutch\nSoheil Meshinchi\nRhonda Ries\n\n\nOPBG\nFranco Locatelli\nConcetta Quintarelli"
   }
 ]
