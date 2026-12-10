@@ -20,6 +20,8 @@ website:
             href: details/hyperqueue_scheduler.qmd
           - text: "RMS Gene Explorer Shiny App"
             href: details/rms_gene_explorer_shiny.qmd
+          - text: "Nanopore lrWGS Nextflow Pipeline"
+            href: details/nanopore_sv_annotation.qmd
     right:
       - icon: github
         href: https://github.com/Meshinchi-Lab/contributing_guidelines

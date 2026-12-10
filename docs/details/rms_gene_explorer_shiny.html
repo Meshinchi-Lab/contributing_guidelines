@@ -157,6 +157,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../details/rms_gene_explorer_shiny.html">
  <span class="dropdown-text">RMS Gene Explorer Shiny App</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../details/nanopore_sv_annotation.html">
+ <span class="dropdown-text">Nanopore lrWGS Nextflow Pipeline</span></a>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -232,14 +236,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#quickstart" id="toc-quickstart" class="nav-link active" data-scroll-target="#quickstart"><span class="header-section-number">1</span> Quickstart</a></li>
-  <li><a href="#systemd-deployment" id="toc-systemd-deployment" class="nav-link" data-scroll-target="#systemd-deployment"><span class="header-section-number">2</span> systemd Deployment</a>
-  <ul class="collapse">
-  <li><a href="#clone-the-repository-and-copy-the-store" id="toc-clone-the-repository-and-copy-the-store" class="nav-link" data-scroll-target="#clone-the-repository-and-copy-the-store"><span class="header-section-number">2.1</span> Clone the Repository and Copy the Store</a></li>
-  <li><a href="#get-image" id="toc-get-image" class="nav-link" data-scroll-target="#get-image"><span class="header-section-number">2.2</span> Get the Docker Image</a></li>
-  <li><a href="#install-the-systemd-service" id="toc-install-the-systemd-service" class="nav-link" data-scroll-target="#install-the-systemd-service"><span class="header-section-number">2.3</span> Install the systemd Service</a></li>
-  <li><a href="#open-app" id="toc-open-app" class="nav-link" data-scroll-target="#open-app"><span class="header-section-number">2.4</span> Open the App</a></li>
-  <li><a href="#update-and-restart" id="toc-update-and-restart" class="nav-link" data-scroll-target="#update-and-restart"><span class="header-section-number">2.5</span> Update and Restart</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -341,108 +337,8 @@ docker run --rm \
 <li>Open a web browser on <code>sp-alphafold-ws</code> and enter the URL <a href="http://localhost:3838" class="uri">http://localhost:3838</a>.</li>
 </ol>
 <p>Press <code>Ctrl+C</code> in the terminal to stop the app. To open the app from another computer, see <a href="#open-app">Open the App</a>.</p>
-</section>
-<section id="systemd-deployment" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="systemd-deployment"><span class="header-section-number">2</span> systemd Deployment</h2>
-<p>Run the app as a shared, always-on service that starts on boot and restarts automatically, so lab members can open it without launching it themselves. You will need <code>sudo</code> access, and Docker must be running.</p>
-<pre><code>docker --version
-systemctl is-active docker.service    # should print "active"</code></pre>
-<section id="clone-the-repository-and-copy-the-store" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="clone-the-repository-and-copy-the-store"><span class="header-section-number">2.1</span> Clone the Repository and Copy the Store</h3>
-<p>Clone the repository, if you have not already done so in the <a href="#quickstart">Quickstart</a>.</p>
-<pre><code>cd $HOME/github_repos
-gh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets
-cd 2026-09-25_RNAseq_RMS_targets</code></pre>
-<p>The service reads the input data from <code>store/</code> inside the repository. Copy it from <code>0003_ngs_processed_data</code>, using the same <code>STORE_DIR</code> as the <a href="#quickstart">Quickstart</a>.</p>
-<pre><code>rsync -a "${STORE_DIR:?}"/ store/</code></pre>
-<p>To rebuild the store from the source data instead, see <a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#build-the-store">Build the store</a>.</p>
-</section>
-<section id="get-image" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="get-image"><span class="header-section-number">2.2</span> Get the Docker Image</h3>
-<p>Pull the published image.</p>
-<pre><code>docker pull ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3</code></pre>
-<p>If the pull is denied, either <a href="https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry">log in to the GitHub Container registry</a> or build the image from the repository <a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/Dockerfile">Dockerfile</a> with the same tag.</p>
-<pre><code>docker build -t ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3 .</code></pre>
-</section>
-<section id="install-the-systemd-service" class="level3" data-number="2.3">
-<h3 data-number="2.3" class="anchored" data-anchor-id="install-the-systemd-service"><span class="header-section-number">2.3</span> Install the systemd Service</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The service runs one shared copy of the app on port 3838 for the whole host. Check that it is not already installed with <code>systemctl status rms-gene-explorer</code> before continuing.</p>
-</div>
-</div>
-<ol type="1">
-<li>Copy the <a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/rms-gene-explorer.env.example">environment file</a> and set <code>APP_DIR</code> to your repository path.</li>
-</ol>
-<p><code>APP_DIR</code> must be a literal absolute path, because <code>systemd</code> does not expand <code>$HOME</code> or <code>~</code>. Run these commands from inside the repository so that <code>$PWD</code> is filled in by the shell.</p>
-<pre><code>sudo install -m 0644 deploy/rms-gene-explorer.env.example /etc/rms-gene-explorer.env
-sudo sed -i "s|^APP_DIR=.*|APP_DIR=$PWD|" /etc/rms-gene-explorer.env
-grep APP_DIR /etc/rms-gene-explorer.env</code></pre>
-<ol start="2" type="1">
-<li>Install and start the <a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/rms-gene-explorer.service">service unit</a>.</li>
-</ol>
-<pre><code>sudo install -m 0644 deploy/rms-gene-explorer.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now rms-gene-explorer.service</code></pre>
-<ol start="3" type="1">
-<li>Check that the app is running.</li>
-</ol>
-<pre><code>systemctl status rms-gene-explorer.service
-curl -so /dev/null -w '%{http_code}\n' http://127.0.0.1:3838/   # expect 200</code></pre>
-</section>
-<section id="open-app" class="level3" data-number="2.4">
-<h3 data-number="2.4" class="anchored" data-anchor-id="open-app"><span class="header-section-number">2.4</span> Open the App</h3>
-<p>On <code>sp-alphafold-ws</code>, open a web browser and enter the URL <a href="http://localhost:3838" class="uri">http://localhost:3838</a>.</p>
-<p>From your own computer, open an SSH tunnel to the host first. Use the host alias from your <code>~/.ssh/config</code> if it differs.</p>
-<pre><code>ssh -N -L 3838:127.0.0.1:3838 YOUR_USER@sp-alphafold-ws</code></pre>
-<p>Then open <a href="http://localhost:3838" class="uri">http://localhost:3838</a> in a web browser. If you are connected with VS Code <code>remote-ssh</code>, you can instead forward port 3838 from the <code>PORTS</code> tab.</p>
-</section>
-<section id="update-and-restart" class="level3" data-number="2.5">
-<h3 data-number="2.5" class="anchored" data-anchor-id="update-and-restart"><span class="header-section-number">2.5</span> Update and Restart</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Task</th>
-<th>Command</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Restart after a code change (<code>git pull</code>)</td>
-<td><code>sudo systemctl restart rms-gene-explorer</code></td>
-</tr>
-<tr class="even">
-<td>Restart after the store is updated</td>
-<td><code>rsync -a --delete "${STORE_DIR:?}"/ store/ &amp;&amp; sudo systemctl restart rms-gene-explorer</code></td>
-</tr>
-<tr class="odd">
-<td>Restart after a new image</td>
-<td><code>docker pull ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3 &amp;&amp; sudo systemctl restart rms-gene-explorer</code></td>
-</tr>
-<tr class="even">
-<td>Follow the logs</td>
-<td><code>journalctl -u rms-gene-explorer -f</code></td>
-</tr>
-<tr class="odd">
-<td>Stop and disable</td>
-<td><code>sudo systemctl disable --now rms-gene-explorer</code></td>
-</tr>
-</tbody>
-</table>
-<section id="references" class="level4" data-number="2.5.1">
-<h4 data-number="2.5.1" class="anchored" data-anchor-id="references"><span class="header-section-number">2.5.1</span> References</h4>
+<section id="references" class="level4" data-number="1.0.1">
+<h4 data-number="1.0.1" class="anchored" data-anchor-id="references"><span class="header-section-number">1.0.1</span> References</h4>
 <ul>
 <li><a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets">RMS targets repository</a> and its <a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#readme">README</a></li>
 <li><a href="https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/README.md">Deployment README</a></li>
@@ -452,7 +348,6 @@ curl -so /dev/null -w '%{http_code}\n' http://127.0.0.1:3838/   # expect 200</co
 
 <!-- -->
 
-</section>
 </section>
 </section>
 
@@ -915,174 +810,80 @@ curl -so /dev/null -w '%{http_code}\n' http://127.0.0.1:3838/   # expect 200</co
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "RMS Gene Explorer Shiny App on sp-alphafold-ws"</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">    number-sections: true</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Jenny L. Smith"</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>::: callout-tip</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Overview</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">`rms_gene_explorer`</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets)</span> Shiny app allows exploration of gene expression across rhabdomyosarcoma (RMS) tumors, cell lines, and normal tissue cohorts used for RMS CAR T target discovery.</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>These steps run the app as a Docker container on the DELL Ubuntu PC (<span class="in">`sp-alphafold-ws`</span>), either with a single <span class="in">`docker run`</span> command (<span class="co">[</span><span class="ot">Quickstart</span><span class="co">](#quickstart)</span>) or as an always-on <span class="in">`systemd`</span> service (<span class="co">[</span><span class="ot">systemd Deployment</span><span class="co">](#systemd-deployment)</span>). The full instructions are in the repository <span class="co">[</span><span class="ot">deployment README</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/README.md)</span>.</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>The repository is private, so the links on this page only work for members of the lab github organization.</span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data governance</span></span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>The app serves controlled-access PCGP data (dbGaP phs000720) and pre-publication OPBG data. Keep it bound to <span class="in">`127.0.0.1`</span> and connect over an SSH tunnel. **Do not** deploy it to shinyapps.io or package it with shinylive.</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>See <span class="co">[</span><span class="ot">Data governance</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#data-governance)</span> in the repository README.</span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quickstart {#quickstart}</span></span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>The input data files (the expression store) are saved under <span class="in">`0003_ngs_processed_data`</span> on the network drive (see <span class="co">[</span><span class="ot">Data Management</span><span class="co">](../data_management.html)</span>), so there is nothing to build. Login to <span class="in">`sp-alphafold-ws`</span> using your username and password.</span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>If the <span class="co">[</span><span class="ot">systemd service</span><span class="co">](#systemd-deployment)</span> is already running on the host (<span class="in">`systemctl is-active rms-gene-explorer`</span> prints "active"), skip to step 3.</span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Clone the repository (first time only). The Docker image contains R and the package dependencies, and the app code is read from the repository.</span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="in">cd $HOME/github_repos</span></span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a><span class="in">gh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets</span></span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a><span class="in">cd 2026-09-25_RNAseq_RMS_targets</span></span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a><span class="in">mkdir -p store    # mount point for the input data</span></span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Copy and paste the <span class="in">`docker run`</span> command from inside the repository to launch the app. Docker pulls the image on the first run (see <span class="co">[</span><span class="ot">Get the Docker Image</span><span class="co">](#get-image)</span> if the pull is denied).</span>
-<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a><span class="in">DATA="/mnt/network_drives/storage-bioinfo_labq/0003_ngs_processed_data/locatelli_f/RMS/2026-09-25_RNAseq_RMS_targets"</span></span>
-<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a><span class="in">STORE_DIR="$DATA/store"</span></span>
-<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a><span class="in">docker run --rm \</span></span>
-<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a><span class="in">    -v "$PWD":"$PWD" \</span></span>
-<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a><span class="in">    -v "$STORE_DIR":"$PWD/store":ro \</span></span>
-<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a><span class="in">    -w "$PWD" \</span></span>
-<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a><span class="in">    -p 127.0.0.1:3838:3838 \</span></span>
-<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a><span class="in">    ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3</span></span>
-<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>::: callout-note </span>
-<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ports</span></span>
-<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>If you recieve an error, "Bind for 127.0.0.1:3838 failed: port is already allocated", run the command without the port specified. </span>
-<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a><span class="in">`docker run --rm -v "$PWD":"$PWD" -v "$STORE_DIR":"$PWD/store":ro  -w "$PWD" ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3`</span></span>
-<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Open a web browser on <span class="in">`sp-alphafold-ws`</span> and enter the URL <span class="ot">&lt;http://localhost:3838&gt;</span>.</span>
-<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a>Press <span class="in">`Ctrl+C`</span> in the terminal to stop the app. To open the app from another computer, see <span class="co">[</span><span class="ot">Open the App</span><span class="co">](#open-app)</span>.</span>
-<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## systemd Deployment {#systemd-deployment}</span></span>
-<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a>Run the app as a shared, always-on service that starts on boot and restarts automatically, so lab members can open it without launching it themselves. You will need <span class="in">`sudo`</span> access, and Docker must be running.</span>
-<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a><span class="in">docker --version</span></span>
-<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a><span class="in">systemctl is-active docker.service    # should print "active"</span></span>
-<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a><span class="fu">### Clone the Repository and Copy the Store</span></span>
-<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a>Clone the repository, if you have not already done so in the <span class="co">[</span><span class="ot">Quickstart</span><span class="co">](#quickstart)</span>.</span>
-<span id="cb12-82"><a href="#cb12-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-83"><a href="#cb12-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-84"><a href="#cb12-84" aria-hidden="true" tabindex="-1"></a><span class="in">cd $HOME/github_repos</span></span>
-<span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a><span class="in">gh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets</span></span>
-<span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a><span class="in">cd 2026-09-25_RNAseq_RMS_targets</span></span>
-<span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-89"><a href="#cb12-89" aria-hidden="true" tabindex="-1"></a>The service reads the input data from <span class="in">`store/`</span> inside the repository. Copy it from <span class="in">`0003_ngs_processed_data`</span>, using the same <span class="in">`STORE_DIR`</span> as the <span class="co">[</span><span class="ot">Quickstart</span><span class="co">](#quickstart)</span>.</span>
-<span id="cb12-90"><a href="#cb12-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-91"><a href="#cb12-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-92"><a href="#cb12-92" aria-hidden="true" tabindex="-1"></a><span class="in">rsync -a "${STORE_DIR:?}"/ store/</span></span>
-<span id="cb12-93"><a href="#cb12-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-94"><a href="#cb12-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-95"><a href="#cb12-95" aria-hidden="true" tabindex="-1"></a>To rebuild the store from the source data instead, see <span class="co">[</span><span class="ot">Build the store</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#build-the-store)</span>.</span>
-<span id="cb12-96"><a href="#cb12-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-97"><a href="#cb12-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### Get the Docker Image {#get-image}</span></span>
-<span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a>Pull the published image.</span>
-<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a><span class="in">docker pull ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3</span></span>
-<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a>If the pull is denied, either <span class="co">[</span><span class="ot">log in to the GitHub Container registry</span><span class="co">](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry)</span> or build the image from the repository <span class="co">[</span><span class="ot">Dockerfile</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/Dockerfile)</span> with the same tag.</span>
-<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a><span class="in">docker build -t ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3 .</span></span>
-<span id="cb12-109"><a href="#cb12-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-110"><a href="#cb12-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a><span class="fu">### Install the systemd Service</span></span>
-<span id="cb12-112"><a href="#cb12-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-113"><a href="#cb12-113" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
-<span id="cb12-114"><a href="#cb12-114" aria-hidden="true" tabindex="-1"></a>The service runs one shared copy of the app on port 3838 for the whole host. Check that it is not already installed with <span class="in">`systemctl status rms-gene-explorer`</span> before continuing.</span>
-<span id="cb12-115"><a href="#cb12-115" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-116"><a href="#cb12-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-117"><a href="#cb12-117" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Copy the <span class="co">[</span><span class="ot">environment file</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/rms-gene-explorer.env.example)</span> and set <span class="in">`APP_DIR`</span> to your repository path.</span>
-<span id="cb12-118"><a href="#cb12-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-119"><a href="#cb12-119" aria-hidden="true" tabindex="-1"></a><span class="in">`APP_DIR`</span> must be a literal absolute path, because <span class="in">`systemd`</span> does not expand <span class="in">`$HOME`</span> or <span class="in">`~`</span>. Run these commands from inside the repository so that <span class="in">`$PWD`</span> is filled in by the shell.</span>
-<span id="cb12-120"><a href="#cb12-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-121"><a href="#cb12-121" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-122"><a href="#cb12-122" aria-hidden="true" tabindex="-1"></a><span class="in">sudo install -m 0644 deploy/rms-gene-explorer.env.example /etc/rms-gene-explorer.env</span></span>
-<span id="cb12-123"><a href="#cb12-123" aria-hidden="true" tabindex="-1"></a><span class="in">sudo sed -i "s|^APP_DIR=.*|APP_DIR=$PWD|" /etc/rms-gene-explorer.env</span></span>
-<span id="cb12-124"><a href="#cb12-124" aria-hidden="true" tabindex="-1"></a><span class="in">grep APP_DIR /etc/rms-gene-explorer.env</span></span>
-<span id="cb12-125"><a href="#cb12-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-126"><a href="#cb12-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-127"><a href="#cb12-127" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Install and start the <span class="co">[</span><span class="ot">service unit</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/rms-gene-explorer.service)</span>.</span>
-<span id="cb12-128"><a href="#cb12-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-129"><a href="#cb12-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-130"><a href="#cb12-130" aria-hidden="true" tabindex="-1"></a><span class="in">sudo install -m 0644 deploy/rms-gene-explorer.service /etc/systemd/system/</span></span>
-<span id="cb12-131"><a href="#cb12-131" aria-hidden="true" tabindex="-1"></a><span class="in">sudo systemctl daemon-reload</span></span>
-<span id="cb12-132"><a href="#cb12-132" aria-hidden="true" tabindex="-1"></a><span class="in">sudo systemctl enable --now rms-gene-explorer.service</span></span>
-<span id="cb12-133"><a href="#cb12-133" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-134"><a href="#cb12-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-135"><a href="#cb12-135" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Check that the app is running.</span>
-<span id="cb12-136"><a href="#cb12-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-137"><a href="#cb12-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-138"><a href="#cb12-138" aria-hidden="true" tabindex="-1"></a><span class="in">systemctl status rms-gene-explorer.service</span></span>
-<span id="cb12-139"><a href="#cb12-139" aria-hidden="true" tabindex="-1"></a><span class="in">curl -so /dev/null -w '%{http_code}\n' http://127.0.0.1:3838/   # expect 200</span></span>
-<span id="cb12-140"><a href="#cb12-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-141"><a href="#cb12-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-142"><a href="#cb12-142" aria-hidden="true" tabindex="-1"></a><span class="fu">### Open the App {#open-app}</span></span>
-<span id="cb12-143"><a href="#cb12-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-144"><a href="#cb12-144" aria-hidden="true" tabindex="-1"></a>On <span class="in">`sp-alphafold-ws`</span>, open a web browser and enter the URL <span class="ot">&lt;http://localhost:3838&gt;</span>.</span>
-<span id="cb12-145"><a href="#cb12-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-146"><a href="#cb12-146" aria-hidden="true" tabindex="-1"></a>From your own computer, open an SSH tunnel to the host first. Use the host alias from your <span class="in">`~/.ssh/config`</span> if it differs.</span>
-<span id="cb12-147"><a href="#cb12-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-148"><a href="#cb12-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-149"><a href="#cb12-149" aria-hidden="true" tabindex="-1"></a><span class="in">ssh -N -L 3838:127.0.0.1:3838 YOUR_USER@sp-alphafold-ws</span></span>
-<span id="cb12-150"><a href="#cb12-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-151"><a href="#cb12-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-152"><a href="#cb12-152" aria-hidden="true" tabindex="-1"></a>Then open <span class="ot">&lt;http://localhost:3838&gt;</span> in a web browser. If you are connected with VS Code <span class="in">`remote-ssh`</span>, you can instead forward port 3838 from the <span class="in">`PORTS`</span> tab.</span>
-<span id="cb12-153"><a href="#cb12-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-154"><a href="#cb12-154" aria-hidden="true" tabindex="-1"></a><span class="fu">### Update and Restart</span></span>
-<span id="cb12-155"><a href="#cb12-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-156"><a href="#cb12-156" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Command <span class="pp">|</span></span>
-<span id="cb12-157"><a href="#cb12-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb12-158"><a href="#cb12-158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Restart after a code change (<span class="in">`git pull`</span>) <span class="pp">|</span> <span class="in">`sudo systemctl restart rms-gene-explorer`</span> <span class="pp">|</span></span>
-<span id="cb12-159"><a href="#cb12-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Restart after the store is updated <span class="pp">|</span> <span class="in">`rsync -a --delete "${STORE_DIR:?}"/ store/ &amp;&amp; sudo systemctl restart rms-gene-explorer`</span> <span class="pp">|</span></span>
-<span id="cb12-160"><a href="#cb12-160" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Restart after a new image <span class="pp">|</span> <span class="in">`docker pull ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3 &amp;&amp; sudo systemctl restart rms-gene-explorer`</span> <span class="pp">|</span></span>
-<span id="cb12-161"><a href="#cb12-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Follow the logs <span class="pp">|</span> <span class="in">`journalctl -u rms-gene-explorer -f`</span> <span class="pp">|</span></span>
-<span id="cb12-162"><a href="#cb12-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Stop and disable <span class="pp">|</span> <span class="in">`sudo systemctl disable --now rms-gene-explorer`</span> <span class="pp">|</span></span>
-<span id="cb12-163"><a href="#cb12-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-164"><a href="#cb12-164" aria-hidden="true" tabindex="-1"></a><span class="fu">#### References</span></span>
-<span id="cb12-165"><a href="#cb12-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-166"><a href="#cb12-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">RMS targets repository</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets)</span> and its <span class="co">[</span><span class="ot">README</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#readme)</span></span>
-<span id="cb12-167"><a href="#cb12-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Deployment README</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/README.md)</span></span>
-<span id="cb12-168"><a href="#cb12-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Companion analysis repository</span><span class="co">](https://github.com/Meshinchi-Lab/2025-12-04_RNAseq_RMS_infant)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "RMS Gene Explorer Shiny App on sp-alphafold-ws"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    number-sections: true</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Jenny L. Smith"</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>::: callout-tip</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Overview</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">`rms_gene_explorer`</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets)</span> Shiny app allows exploration of gene expression across rhabdomyosarcoma (RMS) tumors, cell lines, and normal tissue cohorts used for RMS CAR T target discovery.</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>These steps run the app as a Docker container on the DELL Ubuntu PC (<span class="in">`sp-alphafold-ws`</span>), either with a single <span class="in">`docker run`</span> command (<span class="co">[</span><span class="ot">Quickstart</span><span class="co">](#quickstart)</span>) or as an always-on <span class="in">`systemd`</span> service (<span class="co">[</span><span class="ot">systemd Deployment</span><span class="co">](#systemd-deployment)</span>). The full instructions are in the repository <span class="co">[</span><span class="ot">deployment README</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/README.md)</span>.</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>The repository is private, so the links on this page only work for members of the lab github organization.</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data governance</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>The app serves controlled-access PCGP data (dbGaP phs000720) and pre-publication OPBG data. Keep it bound to <span class="in">`127.0.0.1`</span> and connect over an SSH tunnel. **Do not** deploy it to shinyapps.io or package it with shinylive.</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>See <span class="co">[</span><span class="ot">Data governance</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#data-governance)</span> in the repository README.</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quickstart {#quickstart}</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>The input data files (the expression store) are saved under <span class="in">`0003_ngs_processed_data`</span> on the network drive (see <span class="co">[</span><span class="ot">Data Management</span><span class="co">](../data_management.html)</span>), so there is nothing to build. Login to <span class="in">`sp-alphafold-ws`</span> using your username and password.</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>If the <span class="co">[</span><span class="ot">systemd service</span><span class="co">](#systemd-deployment)</span> is already running on the host (<span class="in">`systemctl is-active rms-gene-explorer`</span> prints "active"), skip to step 3.</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Clone the repository (first time only). The Docker image contains R and the package dependencies, and the app code is read from the repository.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="in">cd $HOME/github_repos</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="in">gh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="in">cd 2026-09-25_RNAseq_RMS_targets</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="in">mkdir -p store    # mount point for the input data</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Copy and paste the <span class="in">`docker run`</span> command from inside the repository to launch the app. Docker pulls the image on the first run (see <span class="co">[</span><span class="ot">Get the Docker Image</span><span class="co">](#get-image)</span> if the pull is denied).</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="in">DATA="/mnt/network_drives/storage-bioinfo_labq/0003_ngs_processed_data/locatelli_f/RMS/2026-09-25_RNAseq_RMS_targets"</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="in">STORE_DIR="$DATA/store"</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="in">docker run --rm \</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="in">    -v "$PWD":"$PWD" \</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="in">    -v "$STORE_DIR":"$PWD/store":ro \</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="in">    -w "$PWD" \</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="in">    -p 127.0.0.1:3838:3838 \</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="in">    ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>::: callout-note </span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ports</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>If you recieve an error, "Bind for 127.0.0.1:3838 failed: port is already allocated", run the command without the port specified. </span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="in">`docker run --rm -v "$PWD":"$PWD" -v "$STORE_DIR":"$PWD/store":ro  -w "$PWD" ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3`</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Open a web browser on <span class="in">`sp-alphafold-ws`</span> and enter the URL <span class="ot">&lt;http://localhost:3838&gt;</span>.</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>Press <span class="in">`Ctrl+C`</span> in the terminal to stop the app. To open the app from another computer, see <span class="co">[</span><span class="ot">Open the App</span><span class="co">](#open-app)</span>.</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="fu">#### References</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">RMS targets repository</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets)</span> and its <span class="co">[</span><span class="ot">README</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets#readme)</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Deployment README</span><span class="co">](https://github.com/Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets/blob/main/deploy/README.md)</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Companion analysis repository</span><span class="co">](https://github.com/Meshinchi-Lab/2025-12-04_RNAseq_RMS_infant)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
