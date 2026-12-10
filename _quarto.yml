@@ -14,8 +14,6 @@ website:
         menu: 
           - text: "Installation on WSL"
             href: details/software_install_wsl.qmd
-          - text: "IGV on PromethION"
-            href: details/igv_browser.qmd
           - text: "Hyperqueue Job Scheduler"
             href: details/hyperqueue_scheduler.qmd
           - text: "RMS Gene Explorer Shiny App"

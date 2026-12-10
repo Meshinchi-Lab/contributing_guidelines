@@ -80,101 +80,39 @@
     "text": "TipOverview\n\n\n\nThe lrwgs-somatic-anno-nf A Nextflow DSL2 pipeline for merging, annotating, filtering, and prioritizing structural variants (SVs), copy number alterations (CNAs), and somatic single-nucleotide variants (SNVs) from long-read Nanopore whole-genome sequencing (lrWGS). Developed for T-ALL cancer genomics at the Quintarelli and Locatelli laboratories at Ospedale Bambino Gesu.\n\n\n\n\n\n\n\n\nImportantData governance\n\n\n\nThe app serves controlled-access and pre-publication OPBG data. Do not deploy it to shinyapps.io or package it with shinylive.\n\n\n\n0.1 Overview\n\n\n\n0.2 Usage\nTo get started, first retrieve the references from the Zenodo archive. Then determine if network security policies allow automated download of VEP and ANNOTSV references, which can be carried out by the pipeline upon first exectution. If downloads are blocked, they can be easily retrieved from thier source URLs. Full instructions are listed in Reference data section.\nA test dataset is provided in the zenodo archive as well, and the pipeline installation and reference data downloads can be tested with it. Command line instructions for executing the pipeline with the test dataset are found in the Usage section.\n\n\n0.3 T-ALL Driver Alteration Tiers\nT-ALL driver alterations are ranked and prioritized using best practices for somatic acquired CNAs and clinical impact annotations from ACMG. The details are described in the Information section."
   },
   {
-    "objectID": "details/igv_browser.html",
-    "href": "details/igv_browser.html",
-    "title": "IGV Genome Browser App",
+    "objectID": "details/software_install_wsl.html",
+    "href": "details/software_install_wsl.html",
+    "title": "Installation of Software on Windows WSL",
     "section": "",
-    "text": "Use VSCode to remote connect to the PromethION instrument by remote-ssh in vscode. Then launch a locally hosted IGV webserver.\nPlease ask Marika Guercio or Francesca Benini for the remote connection details.\n\n\n\n\n\n\nImportant\n\n\n\n\nSet-up your environment by running these commands:\n\nexport PROJ_DIR=$HOME/Documents/quintarelli_c && source $PROJ_DIR/.bash_profile"
+    "text": "More details on setting up WSL on a Windows PC. Code can be copied and pasted, but be sure to check if there are updated URLs to package releases."
   },
   {
-    "objectID": "details/igv_browser.html#igv",
-    "href": "details/igv_browser.html#igv",
-    "title": "IGV Genome Browser App",
-    "section": "",
-    "text": "Use VSCode to remote connect to the PromethION instrument by remote-ssh in vscode. Then launch a locally hosted IGV webserver.\nPlease ask Marika Guercio or Francesca Benini for the remote connection details.\n\n\n\n\n\n\nImportant\n\n\n\n\nSet-up your environment by running these commands:\n\nexport PROJ_DIR=$HOME/Documents/quintarelli_c && source $PROJ_DIR/.bash_profile"
+    "objectID": "details/software_install_wsl.html#python",
+    "href": "details/software_install_wsl.html#python",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.1 Python",
+    "text": "4.1 Python\nThis may not be necessary since RStudio server should install python3 as a dependency.\nIf python3 is not installed, which python3 command will not print anything to the terminal. In that case, use apt-get to install python3.\n\nwhich python3  \n\nsudo apt-get install python3 \n\nwhich python3 \nInfo: https://www.rosehosting.com/blog/how-to-install-and-switch-python-versions-on-ubuntu-20-04/"
   },
   {
-    "objectID": "details/igv_browser.html#to-launch-the-application",
-    "href": "details/igv_browser.html#to-launch-the-application",
-    "title": "IGV Genome Browser App",
-    "section": "2 To launch the application",
-    "text": "2 To launch the application\n\nOn the commandline enter the following:\n\nIGV_WEBAPP=$PROJ_DIR/opt/igv-webapp.3.0.7\nnpx http-server -t30 -c-1 -a localhost $IGV_WEBAPP\n\nSelect the PORTS tab from the IGV terminal pane.\nRight click (cmd+click on MacOS) on the blue hyperlink localhost:XXXX\nSelect Open in Browser from the pull-down menu\nVCF files and processed WGS data is included in a track called WGS Nanopore T-ALL in the pull down-menu"
+    "objectID": "details/software_install_wsl.html#github-cli",
+    "href": "details/software_install_wsl.html#github-cli",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.2 Github CLI",
+    "text": "4.2 Github CLI\n\nsudo apt update \n\nsudo apt install gh \n\nwhich gh"
   },
   {
-    "objectID": "details/igv_browser.html#igv-documentation-and-resources",
-    "href": "details/igv_browser.html#igv-documentation-and-resources",
-    "title": "IGV Genome Browser App",
-    "section": "3 IGV Documentation and Resources",
-    "text": "3 IGV Documentation and Resources\n\nShort video tutorials\nIGV Application User Guide\n\n\nThe web application uses the same user guide as the desktop application\n\n\nIGV Web application documentation\n\n\nMainly for deployment docs"
+    "objectID": "details/software_install_wsl.html#quarto",
+    "href": "details/software_install_wsl.html#quarto",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.3 Quarto",
+    "text": "4.3 Quarto\n\nmkdir -p $HOME/opt/bin \n\ncd $HOME/opt \n\nwget https://github.com/quarto-dev/quarto-cli/releases/download/v1.7.32/quarto-1.7.32-linux-amd64.deb \n\nsudo dpkg -i quarto-1.7.32-linux-amd64.deb \n\nwhich quarto"
   },
   {
-    "objectID": "details/rms_gene_explorer_shiny.html",
-    "href": "details/rms_gene_explorer_shiny.html",
-    "title": "RMS Gene Explorer Shiny App on sp-alphafold-ws",
-    "section": "",
-    "text": "TipOverview\n\n\n\nThe rms_gene_explorer Shiny app allows exploration of gene expression across rhabdomyosarcoma (RMS) tumors, cell lines, and normal tissue cohorts used for RMS CAR T target discovery.\nThese steps run the app as a Docker container on the DELL Ubuntu PC (sp-alphafold-ws), either with a single docker run command (Quickstart) or as an always-on systemd service (systemd Deployment). The full instructions are in the repository deployment README.\nThe repository is private, so the links on this page only work for members of the lab github organization."
-  },
-  {
-    "objectID": "details/rms_gene_explorer_shiny.html#quickstart",
-    "href": "details/rms_gene_explorer_shiny.html#quickstart",
-    "title": "RMS Gene Explorer Shiny App on sp-alphafold-ws",
-    "section": "1 Quickstart",
-    "text": "1 Quickstart\nThe input data files (the expression store) are saved under 0003_ngs_processed_data on the network drive (see Data Management), so there is nothing to build. Login to sp-alphafold-ws using your username and password.\nIf the systemd service is already running on the host (systemctl is-active rms-gene-explorer prints “active”), skip to step 3.\n\nClone the repository (first time only). The Docker image contains R and the package dependencies, and the app code is read from the repository.\n\ncd $HOME/github_repos\ngh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets\ncd 2026-09-25_RNAseq_RMS_targets\nmkdir -p store    # mount point for the input data\n\nCopy and paste the docker run command from inside the repository to launch the app. Docker pulls the image on the first run (see Get the Docker Image if the pull is denied).\n\nDATA=\"/mnt/network_drives/storage-bioinfo_labq/0003_ngs_processed_data/locatelli_f/RMS/2026-09-25_RNAseq_RMS_targets\"\nSTORE_DIR=\"$DATA/store\"\n\ndocker run --rm \\\n    -v \"$PWD\":\"$PWD\" \\\n    -v \"$STORE_DIR\":\"$PWD/store\":ro \\\n    -w \"$PWD\" \\\n    -p 127.0.0.1:3838:3838 \\\n    ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3\n\n\n\n\n\n\nNotePorts\n\n\n\nIf you recieve an error, “Bind for 127.0.0.1:3838 failed: port is already allocated”, run the command without the port specified.\ndocker run --rm -v \"$PWD\":\"$PWD\" -v \"$STORE_DIR\":\"$PWD/store\":ro  -w \"$PWD\" ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3\n\n\n\nOpen a web browser on sp-alphafold-ws and enter the URL http://localhost:3838.\n\nPress Ctrl+C in the terminal to stop the app. To open the app from another computer, see Open the App.\n\n1.0.1 References\n\nRMS targets repository and its README\nDeployment README\nCompanion analysis repository"
-  },
-  {
-    "objectID": "data_management.html",
-    "href": "data_management.html",
-    "title": "Data Management",
-    "section": "",
-    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n\n\n\nThese are for data back-ups and storage.\n\n\n\nThe base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]\n\n\n\n\n\n\nOutput raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#head-node",
-    "href": "data_management.html#head-node",
-    "title": "Data Management",
-    "section": "",
-    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#network-drives",
-    "href": "data_management.html#network-drives",
-    "title": "Data Management",
-    "section": "",
-    "text": "These are for data back-ups and storage.",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#define-data-and-file-locations",
-    "href": "data_management.html#define-data-and-file-locations",
-    "title": "Data Management",
-    "section": "",
-    "text": "The base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
-  },
-  {
-    "objectID": "data_management.html#data-life-cycle",
-    "href": "data_management.html#data-life-cycle",
-    "title": "Data Management",
-    "section": "",
-    "text": "Output raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
-    "crumbs": [
-      "Home",
-      "Data Management"
-    ]
+    "objectID": "details/software_install_wsl.html#summary",
+    "href": "details/software_install_wsl.html#summary",
+    "title": "Installation of Software on Windows WSL",
+    "section": "4.4 Summary",
+    "text": "4.4 Summary\nOnce the IDEs (Rstudio and VSCode) are installed, as well as the git\nand gh CLI utilities, you are ready to start configuring your git installation by following these steps."
   },
   {
     "objectID": "prerequisites.html",
@@ -276,39 +214,73 @@
     ]
   },
   {
-    "objectID": "details/software_install_wsl.html",
-    "href": "details/software_install_wsl.html",
-    "title": "Installation of Software on Windows WSL",
+    "objectID": "data_management.html",
+    "href": "data_management.html",
+    "title": "Data Management",
     "section": "",
-    "text": "More details on setting up WSL on a Windows PC. Code can be copied and pasted, but be sure to check if there are updated URLs to package releases."
+    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n\n\n\nThese are for data back-ups and storage.\n\n\n\nThe base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]\n\n\n\n\n\n\nOutput raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "details/software_install_wsl.html#python",
-    "href": "details/software_install_wsl.html#python",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.1 Python",
-    "text": "4.1 Python\nThis may not be necessary since RStudio server should install python3 as a dependency.\nIf python3 is not installed, which python3 command will not print anything to the terminal. In that case, use apt-get to install python3.\n\nwhich python3  \n\nsudo apt-get install python3 \n\nwhich python3 \nInfo: https://www.rosehosting.com/blog/how-to-install-and-switch-python-versions-on-ubuntu-20-04/"
+    "objectID": "data_management.html#head-node",
+    "href": "data_management.html#head-node",
+    "title": "Data Management",
+    "section": "",
+    "text": "DELL Ubuntu PC is primarily used for running genomic data pipelines and workflows, as well as most genomic data interactive analyses.\nThe data pipelines and workflows generate a lot of large temporary files that can use a disproportionate amount of storage space if not maintained.\nThe data storage space (3.5 Tb in 3 individual partitions) is shared among all users of the DELL Ubuntu PC, and can affect the other users.\n\nHome Directories\n\n/home\n3.5 Tb shared by all users. If one user has 1 Tb of data in their home, it will take away 1 Tb from all others.\n\nPipeline and Workflow “working” Disk Partitions\n\n2 directories are mapped to 2 individual disk partitions\nEach has 3.5 Tb shared by all users\n\n\nUsing the following ‘temporary’ directories will allow us to easily clean old files from prior pipeline executions.\n├── /mnt/bioinformatics\n    ├── nextflow_tmp\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina\n├── /mnt/bioinformatics_datasets\n    ├── nextflow_tmp/\n      ├── alessiogalimi\n      ├── francescalastname\n      ├── jennysmith\n      ├── marikaguercio\n      └── valentina",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "details/software_install_wsl.html#github-cli",
-    "href": "details/software_install_wsl.html#github-cli",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.2 Github CLI",
-    "text": "4.2 Github CLI\n\nsudo apt update \n\nsudo apt install gh \n\nwhich gh"
+    "objectID": "data_management.html#network-drives",
+    "href": "data_management.html#network-drives",
+    "title": "Data Management",
+    "section": "",
+    "text": "These are for data back-ups and storage.",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "details/software_install_wsl.html#quarto",
-    "href": "details/software_install_wsl.html#quarto",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.3 Quarto",
-    "text": "4.3 Quarto\n\nmkdir -p $HOME/opt/bin \n\ncd $HOME/opt \n\nwget https://github.com/quarto-dev/quarto-cli/releases/download/v1.7.32/quarto-1.7.32-linux-amd64.deb \n\nsudo dpkg -i quarto-1.7.32-linux-amd64.deb \n\nwhich quarto"
+    "objectID": "data_management.html#define-data-and-file-locations",
+    "href": "data_management.html#define-data-and-file-locations",
+    "title": "Data Management",
+    "section": "",
+    "text": "The base directory for the metadata, raw data, processed data, and analysis outputs are found at:\n\n/mnt/network_drives/storage-bioinfo_labq/\n\nThis file path can be accessed from the DELL Ubuntu PC (head node) in the office.\nThe directory structure is simple, but there is a “data flow” or “data life cycle” that we will need to manage. The main directory structure is below:\n\n0001_ngs_raw_data/\n0002_ngs_metadata/\n0003_ngs_processed_data/\n0004_ngs_analysis/\n\nWe can use the following naming and file heirarchy to help organize datasets for the long term.\nFor example\n000X_ngs_XXXXX\n  ├── pi_lastname_first_initial\n    ├── collaborator_lastname_first_initial\n      ├── [PROJECT_NAME]\n        ├── [YEAR-MONTH-DAY]_[DATA-TYPE]_[SHORT-DESCRIPTION]",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
   },
   {
-    "objectID": "details/software_install_wsl.html#summary",
-    "href": "details/software_install_wsl.html#summary",
-    "title": "Installation of Software on Windows WSL",
-    "section": "4.4 Summary",
-    "text": "4.4 Summary\nOnce the IDEs (Rstudio and VSCode) are installed, as well as the git\nand gh CLI utilities, you are ready to start configuring your git installation by following these steps."
+    "objectID": "data_management.html#data-life-cycle",
+    "href": "data_management.html#data-life-cycle",
+    "title": "Data Management",
+    "section": "",
+    "text": "Output raw files from Basespace, Nanopore, etc.\n# for example a project called 'T-ALL'\n0001_raw_data\n  ├──  quintarelli_c\n    ├── lastname_f\n      ├── T-ALL\n        ├── WTS-XXXX\n        ├── FB_2025_00002321314\n\n# for example a project called 'CAR-GD2_mbIL15'\n0001_raw_data\n  ├── quintarelli_c\n    ├── guercio_m\n      ├──CAR-GD2_mbIL15\n        ├── BaseSPACE-XXXXX/\n\n\n\nImagine this is sort of a bottom-up strategy:\n0004_ngs_analysis –&gt; 0002_ngs_metadata\n0004_ngs_analysis –&gt; 0003_ngs_processed_data\nThis is because the next step after raw data is generated is to process / analyze those raw data inputs.\nEXAMPLE with the ‘DEMO’ project:\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── save cleaned metadata \n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n        ├── 2025-02-01_RNAseq_Bulk_DEMO_quant\n          ├── read in metadata\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── save **FINAL** rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n        ├── 2025-03-01_WGS_Nanopore_DEMO\n          ├── read in metada\n          ├── '0002_metadata/quintarelli_c/lastname_f/DEMO/[MOST-CURRENT-DATE]_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── read in cleaned rnaseq counts \n          ├── '0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv'\n          ├── save **FINAL** variant calls\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Sample2_Variants.vcf\"\n          ├── `0004_ngs_processesed/quintarelli_c/lastname_f/DEMO/2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"\n\n\n\nUpdate the metadata in the same analysis directory, whenever possible\n0004_ngs_analysis/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_RNAseq_Bulk_DEMO\n          ├── 1st Update cleaned metadata \n          ├── '2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\n          ├── 2nd Update cleaned metadata \n          ├── '2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv'\nThen save the output in the same 0002_metadata directory for the project\n0002_metadata/\n  ├── quintarelli_c/\n    ├── lastname_f/\n      ├── DEMO/\n        ├── 2025-01-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-05-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n        ├── 2025-10-01_DEMO_RNAseq_Bulk_sample_annotations.csv\n\n\n\nSimilary, save the FINAL publication ready versions of genomic data analyses, such as gene quantification matrices, VCF files, rna-seq fusion outputs in 0003_ngs_processesed directory.\n0003_ngs_processesed/\n  ├── quintarelli_c/\n    ├── lastname_f\n      ├── DEMO\n        ├── 2025-02-01_DEMO_RNAseq_Bulk_raw_counts.csv\n        ├── 2025-03-01_WGS_Nanopore_Sample1_Variants.vcf\n        ├── 2025-03-01_WGS_Nanopore_Full_Cohort_Variants.sqlite\"",
+    "crumbs": [
+      "Home",
+      "Data Management"
+    ]
+  },
+  {
+    "objectID": "details/rms_gene_explorer_shiny.html",
+    "href": "details/rms_gene_explorer_shiny.html",
+    "title": "RMS Gene Explorer Shiny App on sp-alphafold-ws",
+    "section": "",
+    "text": "TipOverview\n\n\n\nThe rms_gene_explorer Shiny app allows exploration of gene expression across rhabdomyosarcoma (RMS) tumors, cell lines, and normal tissue cohorts used for RMS CAR T target discovery.\nThese steps run the app as a Docker container on the DELL Ubuntu PC (sp-alphafold-ws), either with a single docker run command (Quickstart) or as an always-on systemd service (systemd Deployment). The full instructions are in the repository deployment README.\nThe repository is private, so the links on this page only work for members of the lab github organization."
+  },
+  {
+    "objectID": "details/rms_gene_explorer_shiny.html#quickstart",
+    "href": "details/rms_gene_explorer_shiny.html#quickstart",
+    "title": "RMS Gene Explorer Shiny App on sp-alphafold-ws",
+    "section": "1 Quickstart",
+    "text": "1 Quickstart\nThe input data files (the expression store) are saved under 0003_ngs_processed_data on the network drive (see Data Management), so there is nothing to build. Login to sp-alphafold-ws using your username and password.\nIf the systemd service is already running on the host (systemctl is-active rms-gene-explorer prints “active”), skip to step 3.\n\nClone the repository (first time only). The Docker image contains R and the package dependencies, and the app code is read from the repository.\n\ncd $HOME/github_repos\ngh repo clone Meshinchi-Lab/2026-09-25_RNAseq_RMS_targets\ncd 2026-09-25_RNAseq_RMS_targets\nmkdir -p store    # mount point for the input data\n\nCopy and paste the docker run command from inside the repository to launch the app. Docker pulls the image on the first run (see Get the Docker Image if the pull is denied).\n\nDATA=\"/mnt/network_drives/storage-bioinfo_labq/0003_ngs_processed_data/locatelli_f/RMS/2026-09-25_RNAseq_RMS_targets\"\nSTORE_DIR=\"$DATA/store\"\n\ndocker run --rm \\\n    -v \"$PWD\":\"$PWD\" \\\n    -v \"$STORE_DIR\":\"$PWD/store\":ro \\\n    -w \"$PWD\" \\\n    -p 127.0.0.1:3838:3838 \\\n    ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3\n\n\n\n\n\n\nNotePorts\n\n\n\nIf you recieve an error, “Bind for 127.0.0.1:3838 failed: port is already allocated”, run the command without the port specified.\ndocker run --rm -v \"$PWD\":\"$PWD\" -v \"$STORE_DIR\":\"$PWD/store\":ro  -w \"$PWD\" ghcr.io/meshinchi-lab/rms-gene-explorer:4.5.3\n\n\n\nOpen a web browser on sp-alphafold-ws and enter the URL http://localhost:3838.\n\nPress Ctrl+C in the terminal to stop the app. To open the app from another computer, see Open the App.\n\n1.0.1 References\n\nRMS targets repository and its README\nDeployment README\nCompanion analysis repository"
   },
   {
     "objectID": "details/hyperqueue_scheduler.html",
