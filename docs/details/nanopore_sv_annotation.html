@@ -278,19 +278,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The <a href="https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf"><code>lrwgs-somatic-anno-nf</code></a> A Nextflow DSL2 pipeline for merging, annotating, filtering, and prioritizing structural variants (SVs), copy number alterations (CNAs), and somatic single-nucleotide variants (SNVs) from long-read Nanopore whole-genome sequencing (lrWGS). Developed for T-ALL cancer genomics at the Quintarelli and Locatelli laboratories at Ospedale Bambino Gesu.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Data governance
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The app serves controlled-access and pre-publication OPBG data. <strong>Do not</strong> deploy it to shinyapps.io or package it with shinylive.</p>
-</div>
-</div>
 <section id="overview-1" class="level3" data-number="0.1">
 <h3 data-number="0.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">0.1</span> Overview</h3>
 <p><img src="https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf/raw/main/assets/pipeline_graphic.png" class="img-fluid"></p>
@@ -785,28 +772,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">`lrwgs-somatic-anno-nf`</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf)</span> A Nextflow DSL2 pipeline for merging, annotating, filtering, and prioritizing structural variants (SVs), copy number alterations (CNAs), and somatic single-nucleotide variants (SNVs) from long-read Nanopore whole-genome sequencing (lrWGS). Developed for T-ALL cancer genomics at the Quintarelli and Locatelli laboratories at Ospedale Bambino Gesu.</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data governance</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### Overview </span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>The app serves controlled-access and pre-publication OPBG data. **Do not** deploy it to shinyapps.io or package it with shinylive.</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf/raw/main/assets/pipeline_graphic.png)</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">### Usage </span></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">### Overview </span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>To get started, first retrieve the references from the Zenodo archive. Then determine if network security policies allow automated download of VEP and ANNOTSV references, which can be carried out by the pipeline upon first exectution. If downloads are blocked, they can be easily retrieved from thier source URLs. Full instructions are listed in <span class="co">[</span><span class="ot">Reference data section</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf#reference-data)</span>. </span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="al">![](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf/raw/main/assets/pipeline_graphic.png)</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">### Usage </span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>A test dataset is provided in the zenodo archive as well, and the pipeline installation and reference data downloads can be tested with it. Command line instructions for executing the pipeline with the test dataset are found in the <span class="co">[</span><span class="ot">Usage section</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf#usage)</span>.</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>To get started, first retrieve the references from the Zenodo archive. Then determine if network security policies allow automated download of VEP and ANNOTSV references, which can be carried out by the pipeline upon first exectution. If downloads are blocked, they can be easily retrieved from thier source URLs. Full instructions are listed in <span class="co">[</span><span class="ot">Reference data section</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf#reference-data)</span>. </span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">### T-ALL Driver Alteration Tiers</span></span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>A test dataset is provided in the zenodo archive as well, and the pipeline installation and reference data downloads can be tested with it. Command line instructions for executing the pipeline with the test dataset are found in the <span class="co">[</span><span class="ot">Usage section</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf#usage)</span>.</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### T-ALL Driver Alteration Tiers</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>T-ALL driver alterations are ranked and prioritized using best practices for somatic acquired CNAs and clinical impact annotations from ACMG. The details are described in the <span class="co">[</span><span class="ot">Information section</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf#information)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>T-ALL driver alterations are ranked and prioritized using best practices for somatic acquired CNAs and clinical impact annotations from ACMG. The details are described in the <span class="co">[</span><span class="ot">Information section</span><span class="co">](https://github.com/Meshinchi-Lab/lrwgs-somatic-anno-nf#information)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
